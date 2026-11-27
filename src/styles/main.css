@@ -1,0 +1,468 @@
+/* ==========================================================================
+   Editorial Portfolio Design System — Gunshika Agarwal
+   Palette: Deep Burgundy (#590018), Cherry Red (#A80020),
+            Soft Blush Pink (#FCECEF), Warm Cream (#FFF9F2), Dark Wine (#39000F)
+   ========================================================================== */
+
+:root {
+  --burgundy: #590018;
+  --burgundy-deep: #410011;
+  --cherry: #A80020;
+  --blush: #FCECEF;
+  --cream: #FFF9F2;
+  --wine: #39000F;
+  --wine-muted: #662837;
+
+  /* Responsive Editorial Typography Scale */
+  --text-hero: clamp(3rem, 5.7vw, 6.1rem);
+  --text-section: clamp(2.5rem, 4.2vw, 4.25rem);
+  --text-subhead: clamp(1.35rem, 2.05vw, 2rem);
+  --text-card: clamp(1.625rem, 2vw, 2.125rem);
+  --text-body: clamp(1rem, 1.05vw, 1.125rem);
+  --text-label: clamp(0.8125rem, 0.9vw, 0.9375rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 5.25rem;
+}
+
+body {
+  margin: 0;
+  background-color: var(--blush);
+  color: var(--wine);
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  line-height: 1.68;
+  overflow-x: clip;
+}
+
+/* ==========================================================================
+   Explicit Brand Color & Gradient Utilities
+   (Guarantees exact palette rendering regardless of CDN config timing)
+   ========================================================================== */
+.bg-burgundy { background-color: #590018 !important; }
+.bg-burgundy-deep { background-color: #410011 !important; }
+.bg-burgundy-deep\/75 { background-color: rgba(65, 0, 17, 0.75) !important; }
+.bg-burgundy-deep\/80 { background-color: rgba(65, 0, 17, 0.80) !important; }
+.bg-burgundy-deep\/85 { background-color: rgba(65, 0, 17, 0.85) !important; }
+.bg-burgundy-deep\/90 { background-color: rgba(65, 0, 17, 0.90) !important; }
+.bg-burgundy-deep\/70 { background-color: rgba(65, 0, 17, 0.70) !important; }
+.bg-burgundy\/15 { background-color: rgba(89, 0, 24, 0.15) !important; }
+.bg-cherry { background-color: #A80020 !important; }
+.bg-cherry\/20 { background-color: rgba(168, 0, 32, 0.20) !important; }
+.bg-cherry\/\[0\.04\] { background-color: rgba(168, 0, 32, 0.04) !important; }
+.bg-blush { background-color: #FCECEF !important; }
+.bg-blush\/55 { background-color: rgba(252, 236, 239, 0.55) !important; }
+.bg-blush\/60 { background-color: rgba(252, 236, 239, 0.60) !important; }
+.bg-blush\/65 { background-color: rgba(252, 236, 239, 0.65) !important; }
+.bg-blush-deep\/65 { background-color: rgba(247, 217, 223, 0.65) !important; }
+.bg-cream { background-color: #FFF9F2 !important; }
+.bg-cream\/75 { background-color: rgba(255, 249, 242, 0.85) !important; }
+.bg-cream\/85 { background-color: rgba(255, 249, 242, 0.88) !important; }
+.bg-cream\/90 { background-color: rgba(255, 249, 242, 0.92) !important; }
+.bg-cream\/92 { background-color: rgba(255, 249, 242, 0.95) !important; }
+.bg-cream\/10 { background-color: rgba(255, 249, 242, 0.12) !important; }
+.bg-cream\/12 { background-color: rgba(255, 249, 242, 0.14) !important; }
+.bg-cream\/\[0\.08\] { background-color: rgba(255, 249, 242, 0.09) !important; }
+.bg-cream\/\[0\.09\] { background-color: rgba(255, 249, 242, 0.10) !important; }
+.bg-wine\/75 { background-color: rgba(57, 0, 15, 0.78) !important; }
+.bg-wine\/30 { background-color: rgba(57, 0, 15, 0.35) !important; }
+
+.text-burgundy { color: #590018 !important; }
+.text-cherry { color: #A80020 !important; }
+.text-cherry\/80 { color: rgba(168, 0, 32, 0.80) !important; }
+.text-burgundy\/70 { color: rgba(89, 0, 24, 0.70) !important; }
+.text-cream { color: #FFF9F2 !important; }
+.text-cream\/90 { color: rgba(255, 249, 242, 0.92) !important; }
+.text-blush { color: #FCECEF !important; }
+.text-blush\/70 { color: rgba(252, 236, 239, 0.75) !important; }
+.text-blush\/75 { color: rgba(252, 236, 239, 0.80) !important; }
+.text-blush\/80 { color: rgba(252, 236, 239, 0.85) !important; }
+.text-blush\/85 { color: rgba(252, 236, 239, 0.88) !important; }
+.text-blush\/90 { color: rgba(252, 236, 239, 0.92) !important; }
+.text-wine { color: #39000F !important; }
+.text-wine\/85 { color: rgba(57, 0, 15, 0.86) !important; }
+.text-wine\/80 { color: rgba(57, 0, 15, 0.82) !important; }
+.text-wine\/75 { color: rgba(57, 0, 15, 0.76) !important; }
+.text-wine\/65 { color: rgba(57, 0, 15, 0.68) !important; }
+.text-wine\/60 { color: rgba(57, 0, 15, 0.62) !important; }
+
+.border-burgundy\/5 { border-color: rgba(89, 0, 24, 0.07) !important; }
+.border-burgundy\/10 { border-color: rgba(89, 0, 24, 0.12) !important; }
+.border-burgundy\/12 { border-color: rgba(89, 0, 24, 0.14) !important; }
+.border-burgundy\/15 { border-color: rgba(89, 0, 24, 0.17) !important; }
+.border-burgundy\/18 { border-color: rgba(89, 0, 24, 0.20) !important; }
+.border-burgundy\/20 { border-color: rgba(89, 0, 24, 0.22) !important; }
+.border-cream { border-color: #FFF9F2 !important; }
+.border-cream\/12 { border-color: rgba(255, 249, 242, 0.14) !important; }
+.border-cream\/15 { border-color: rgba(255, 249, 242, 0.18) !important; }
+.border-cream\/20 { border-color: rgba(255, 249, 242, 0.24) !important; }
+.border-cream\/25 { border-color: rgba(255, 249, 242, 0.30) !important; }
+
+.hover\:bg-blush:hover { background-color: #FCECEF !important; }
+.hover\:bg-cream:hover { background-color: #FFF9F2 !important; }
+.hover\:bg-cherry:hover { background-color: #A80020 !important; }
+.hover\:text-cherry:hover { color: #A80020 !important; }
+.hover\:text-cream:hover { color: #FFF9F2 !important; }
+.hover\:text-burgundy:hover { color: #590018 !important; }
+.hover\:text-blush:hover { color: #FCECEF !important; }
+.hover\:border-cherry:hover { border-color: #A80020 !important; }
+.hover\:border-cream\/35:hover { border-color: rgba(255, 249, 242, 0.38) !important; }
+.hover\:border-cream\/50:hover { border-color: rgba(255, 249, 242, 0.52) !important; }
+
+.backdrop-burgundy-circle {
+  background: radial-gradient(circle at 30% 25%, #A80020 0%, #590018 58%, #3B0010 100%) !important;
+}
+.arch-inner-glow {
+  background: linear-gradient(180deg, #590018 0%, #8C0021 48%, #410011 100%) !important;
+}
+.about-caption-overlay {
+  background: linear-gradient(180deg, rgba(65, 0, 17, 0) 0%, rgba(65, 0, 17, 0.88) 45%, #410011 100%) !important;
+}
+
+/* Custom Editorial Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(89, 0, 24, 0.35);
+  border-radius: 999px;
+  border: 2px solid var(--cream);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cherry);
+}
+
+/* Typography Helpers */
+.font-display {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+}
+.font-editorial {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+}
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
+
+.hero-title {
+  font-size: var(--text-hero);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+}
+
+.section-title {
+  font-size: var(--text-section);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.subhead-title {
+  font-size: var(--text-subhead);
+  line-height: 1.25;
+}
+
+.card-title {
+  font-size: var(--text-card);
+  line-height: 1.25;
+}
+
+.body-copy {
+  font-size: var(--text-body);
+  line-height: 1.7;
+}
+
+.label-copy {
+  font-size: var(--text-label);
+}
+
+/* Container Width — Full-width editorial without oversized empty gutters */
+.editorial-container {
+  width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 4vw, 3.5rem);
+  padding-right: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* Hero Ambient Soft Shapes */
+.hero-mesh {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 249, 242, 0.92) 0%, rgba(255, 249, 242, 0) 48%),
+    radial-gradient(circle at 86% 24%, rgba(247, 217, 223, 0.85) 0%, rgba(252, 236, 239, 0) 52%),
+    radial-gradient(circle at 75% 86%, rgba(168, 0, 32, 0.08) 0%, rgba(252, 236, 239, 0) 48%),
+    linear-gradient(150deg, #FFF9F2 0%, #FCECEF 52%, #F9E0E6 100%);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0) rotate(-1.5deg);
+  }
+}
+
+@keyframes pulseHalo {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 1;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroImageIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-hero-1 {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+.animate-hero-2 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+.animate-hero-3 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+.animate-hero-4 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+}
+.animate-hero-5 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both;
+}
+.animate-hero-portrait {
+  animation: heroImageIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.float-badge-1 {
+  animation: floatSlow 5.6s ease-in-out infinite;
+}
+.float-badge-2 {
+  animation: floatReverse 6.2s ease-in-out infinite;
+}
+.float-badge-3 {
+  animation: floatSlow 6.8s ease-in-out 0.8s infinite;
+}
+.float-badge-4 {
+  animation: floatReverse 5.9s ease-in-out 0.4s infinite;
+}
+.float-badge-5 {
+  animation: floatSlow 6.4s ease-in-out 1.2s infinite;
+}
+
+.burgundy-backdrop-pulse {
+  animation: pulseHalo 7s ease-in-out infinite;
+}
+
+/* Editorial Arch Frame */
+.hero-arch-frame {
+  border-radius: 999px 999px 36px 36px;
+  box-shadow:
+    0 28px 65px -16px rgba(57, 0, 15, 0.32),
+    0 12px 26px -10px rgba(168, 0, 32, 0.2),
+    0 0 0 8px #FFF9F2;
+}
+
+.about-editorial-frame {
+  border-radius: 180px 36px 180px 36px;
+  box-shadow:
+    0 26px 56px -14px rgba(57, 0, 15, 0.26),
+    0 0 0 8px #FFF9F2;
+}
+
+.circle-editorial-frame {
+  border-radius: 9999px;
+  box-shadow:
+    0 24px 52px -12px rgba(0, 0, 0, 0.45),
+    0 0 0 6px #FFF9F2;
+}
+
+/* Glassmorphism Tech Badge */
+.glass-tech-pill {
+  background: rgba(255, 249, 242, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(89, 0, 24, 0.14);
+  box-shadow:
+    0 14px 30px -10px rgba(57, 0, 15, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Interactive CTA Buttons */
+.btn-primary-burgundy {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #590018 0%, #8C0021 55%, #A80020 100%);
+  color: #FFF9F2;
+  box-shadow: 0 14px 28px -8px rgba(89, 0, 24, 0.42);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+.btn-primary-burgundy::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 249, 242, 0.22) 50%, transparent 80%);
+  transform: translateX(-110%);
+  transition: transform 0.65s ease;
+}
+.btn-primary-burgundy:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 36px -8px rgba(168, 0, 32, 0.5);
+}
+.btn-primary-burgundy:hover::after {
+  transform: translateX(110%);
+}
+
+.btn-secondary-cream {
+  background: rgba(255, 249, 242, 0.92);
+  color: #590018;
+  border: 1.5px solid rgba(89, 0, 24, 0.32);
+  box-shadow: 0 10px 24px -10px rgba(57, 0, 15, 0.16);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-secondary-cream:hover {
+  background: #590018;
+  color: #FFF9F2;
+  border-color: #590018;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px -8px rgba(89, 0, 24, 0.35);
+}
+
+/* Scroll Reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Project Card Hover Zoom & Elevation */
+.project-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 54px -14px rgba(0, 0, 0, 0.55);
+  border-color: rgba(255, 249, 242, 0.38);
+}
+.project-card:hover .project-preview-inner {
+  transform: scale(1.035);
+}
+.project-preview-inner {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Custom Cursor Ring (desktop pointer-fine only) */
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(168, 0, 32, 0.55);
+  background: rgba(168, 0, 32, 0.05);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate3d(-100px, -100px, 0);
+  transition: width 0.22s ease, height 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, opacity 0.2s ease;
+  mix-blend-mode: multiply;
+}
+.custom-cursor-ring.is-hovering {
+  width: 50px;
+  height: 50px;
+  background: rgba(168, 0, 32, 0.12);
+  border-color: #A80020;
+}
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #A80020;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity 0.2s ease;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-ring,
+  .custom-cursor-dot {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-1,
+  .animate-hero-2,
+  .animate-hero-3,
+  .animate-hero-4,
+  .animate-hero-5,
+  .animate-hero-portrait,
+  .float-badge-1,
+  .float-badge-2,
+  .float-badge-3,
+  .float-badge-4,
+  .float-badge-5,
+  .burgundy-backdrop-pulse {
+    animation: none !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
