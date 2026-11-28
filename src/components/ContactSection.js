@@ -74,28 +74,6 @@
                   </button>
                 </div>
 
-                <!-- Phone -->
-                <div className="rounded-2xl bg-burgundy-deep/75 border border-cream/15 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <span className="block text-xs font-bold uppercase tracking-[0.16em] text-blush/70 mb-1">
-                      Phone
-                    </span>
-                    <a
-                      href=${`tel:${identity.phone}`}
-                      className="text-base sm:text-lg font-medium text-cream hover:text-blush transition-colors"
-                    >
-                      ${identity.phone}
-                    </a>
-                  </div>
-                  <button
-                    type="button"
-                    onClick=${() => handleCopy('phone', identity.phone)}
-                    className="px-3.5 py-1.5 rounded-full bg-cream/12 hover:bg-cream hover:text-burgundy text-xs font-semibold tracking-wider uppercase transition-colors cursor-pointer"
-                  >
-                    ${copiedField === 'phone' ? 'Copied!' : 'Copy'}
-                  </button>
-                </div>
-
                 <!-- Location -->
                 <div className="rounded-2xl bg-burgundy-deep/75 border border-cream/15 p-4 sm:p-5">
                   <span className="block text-xs font-bold uppercase tracking-[0.16em] text-blush/70 mb-1">
