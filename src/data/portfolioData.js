@@ -18,7 +18,6 @@
       resumeUrl: "Gunshika%20Agarwal.pdf",
       location: "Delhi, India",
       email: "gunshikaagarwaldpr@gmail.com",
-      phone: "+91-8979660550",
       availability: "Open to Full-Stack & AI Engineering Internships & Builds",
       links: {
         github: "https://github.com/Gunshi23",
